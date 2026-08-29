@@ -1,0 +1,129 @@
+[
+  {
+    "id": "tool_001",
+    "query": "summarize: Retrieval-Augmented Generation improves grounded answers.",
+    "expected_tool_name": "summarize_text",
+    "expected_response": "Retrieval-Augmented Generation improves grounded answers."
+  },
+  {
+    "id": "tool_002",
+    "query": "summarize",
+    "expected_tool_name": "summarize_text",
+    "expected_response": "Please provide text to summarize."
+  },
+  {
+    "id": "tool_003",
+    "query": "rewrite:  This   sentence   should be cleaner.  ",
+    "expected_tool_name": "rewrite_text",
+    "expected_response": null,
+    "expected_response_non_empty": true,
+    "expected_response_not_contains": [
+      "  ",
+      "rewrite:"
+    ],
+    "expected_response_not_equal_query": true
+  },
+  {
+    "id": "tool_004",
+    "query": "make this clearer: RAG improve answer because it use retrieval.",
+    "expected_tool_name": "rewrite_text",
+    "expected_response": null,
+    "expected_response_contains": [
+      "RAG"
+    ],
+    "expected_response_not_contains": [
+      "make this clearer:"
+    ],
+    "expected_response_not_equal_query": true
+  },
+  {
+    "id": "tool_005",
+    "query": "rewrite",
+    "expected_tool_name": "rewrite_text",
+    "expected_response": "Please provide text to rewrite."
+  },
+  {
+    "id": "tool_006",
+    "query": "extract entities: Compare RAG in LangChain with Chroma and FastAPI using sample.txt and faq.txt",
+    "expected_tool_name": "extract_entities",
+    "expected_response": null,
+    "expected_response_valid_json": true,
+    "expected_json_keys": [
+      "query_type",
+      "topics",
+      "technologies",
+      "files",
+      "constraints",
+      "requested_operation"
+    ],
+    "expected_json_contains": {
+      "technologies": ["RAG", "LangChain", "Chroma", "FastAPI"],
+      "files": ["sample.txt", "faq.txt"]
+    }
+  },
+  {
+    "id": "tool_007",
+    "query": "extract entity: summarize faq.txt about citations",
+    "expected_tool_name": "extract_entities",
+    "expected_response": null,
+    "expected_response_valid_json": true,
+    "expected_json_keys": [
+      "query_type",
+      "topics",
+      "technologies",
+      "files",
+      "constraints",
+      "requested_operation"
+    ],
+    "expected_json_contains": {
+      "files": ["faq.txt"],
+      "topics": ["citations"]
+    }
+  },
+  {
+    "id": "tool_008",
+    "query": "extract entities:",
+    "expected_tool_name": "extract_entities",
+    "expected_response": "Please provide text to extract entities from."
+  },
+  {
+    "id": "tool_009",
+    "query": "Hello there",
+    "expected_tool_name": null,
+    "expected_response": null
+  },
+  {
+    "id": "tool_010",
+    "query": "What does the knowledge base say about RAG?",
+    "expected_tool_name": null,
+    "expected_response": null
+  },
+  {
+    "id": "tool_011",
+    "query": "Summarize this text and then rewrite it more clearly: Retrieval-Augmented Generation combines retrieval with generation to improve grounding and answer quality.",
+    "expected_tool_name": "summarize_then_rewrite",
+    "expected_response": null,
+    "expected_response_non_empty": true,
+    "expected_response_not_equal_query": true,
+    "expected_response_not_contains": [
+      "Summarize this text and then rewrite it more clearly:"
+    ]
+  },
+  {
+    "id": "tool_012",
+    "query": "Summarize this text and rewrite it formally: Retrieval-Augmented Generation combines retrieval with generation. It improves grounding and answer quality.",
+    "expected_tool_name": "summarize_then_rewrite",
+    "expected_response": null,
+    "expected_response_non_empty": true,
+    "expected_response_not_equal_query": true,
+    "expected_response_not_contains": [
+      "Summarize this text and rewrite it formally:"
+    ]
+  },
+  {
+    "id": "tool_013",
+    "query": "summarize and rewrite",
+    "expected_tool_name": "summarize_then_rewrite",
+    "expected_response": "Please provide text to summarize."
+  }
+]
