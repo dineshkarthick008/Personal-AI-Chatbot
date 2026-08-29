@@ -321,8 +321,3 @@ python evals/run_answer_quality_evals.py
 - Authentication, authorization, rate limiting, and production hardening are not implemented
 - Document ingestion is limited to the formats implemented in the repository, including PDF support via PyPDF
 
-## License / Usage
-
-This project is not open source.
-
-All rights are reserved. No permission is granted to anyone to use, copy, modify, distribute, or use this project for commercial purposes.
